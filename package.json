@@ -60,17 +60,17 @@
         },
         "goEscape.devirtColor": {
           "type": "string",
-          "default": "rgba(100, 220, 120, 0.07)",
+          "default": "rgba(100, 220, 120, 0.04)",
           "description": "Background color for devirtualized call lines"
         },
         "goEscape.escapeColor": {
           "type": "string",
-          "default": "rgba(255, 160, 0, 0.07)",
+          "default": "rgba(255, 160, 0, 0.04)",
           "description": "Background color for heap escape lines"
         },
         "goEscape.inlineColor": {
           "type": "string",
-          "default": "rgba(100, 180, 255, 0.07)",
+          "default": "rgba(100, 180, 255, 0.04)",
           "description": "Background color for inlining call lines"
         }
       }
