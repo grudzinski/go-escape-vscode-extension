@@ -19,6 +19,17 @@ jobs:
           node-version: "24"
           cache: "npm"
 
+      - name: Set extension version from tag or commit hash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+          else
+            short="$(echo "${GITHUB_SHA}" | cut -c1-7)"
+            ver="0.0.0+${short}"
+          fi
+          echo "Extension version: ${ver}"
+          npm version "${ver}" --no-git-tag-version
+
       - run: npm ci
 
       - run: npm run compile
