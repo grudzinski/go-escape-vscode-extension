@@ -20,15 +20,19 @@ jobs:
           cache: "npm"
 
       - name: Set extension version from tag or commit hash
+        id: ver
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             ver="${GITHUB_REF_NAME#v}"
+            pre_release_flag=""
           else
             short="$(echo "${GITHUB_SHA}" | cut -c1-7)"
-            ver="0.0.0+${short}"
+            ver="0.0.0-dev.${short}"
+            pre_release_flag="--pre-release"
           fi
           echo "Extension version: ${ver}"
           npm version "${ver}" --no-git-tag-version
+          echo "pre_release_flag=${pre_release_flag}" >> "$GITHUB_OUTPUT"
 
       - run: npm ci
 
@@ -37,7 +41,7 @@ jobs:
       - run: npm install -g @vscode/vsce
 
       - name: Package extension
-        run: vsce package --no-dependencies
+        run: vsce package ${{ steps.ver.outputs.pre_release_flag }} --no-dependencies
 
       - name: Set artifact name
         id: artifact-name
